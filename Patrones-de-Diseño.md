@@ -30,6 +30,9 @@ Dog - Cycle
 human - Truck 
 
 car - Car 
+
+
+**CODIGO EN PYTHON**
   
 class MotorCycle: 
   
@@ -119,3 +122,113 @@ if __name__ == "__main__":
 1. **Complejidad del código**: a medida que hemos introducido el conjunto de nuevas clases, objetos e interfaces, la complejidad del código definitivamente aumenta.
 
 2. **Adaptabilidad**: La mayoría de las veces, requerimos muchas adaptaciones con la cadena adaptee para alcanzar la compatibilidad que queremos.
+
+
+# Patrones Estructurales "Composite" en Python
+
+El método compuesto es un patrón de diseño estructural que describe un grupo de objetos que se trata de la misma manera que una única instancia del mismo tipo de objetos. El propósito del método compuesto es componer objetos en estructuras de tipo árbol para representar las jerarquías completas y parciales.
+
+Una de las principales ventajas de utilizar el método compuesto es que, en primer lugar, le permite componer los objetos en la estructura de árbol y luego trabajar con estas estructuras como un objeto individual o una entidad.
+
+![](https://media.geeksforgeeks.org/wp-content/uploads/20200129122536/Composite-Structure.png)
+
+**El patrón compuesto tiene cuatro participantes:**
+
+![](https://media.geeksforgeeks.org/wp-content/uploads/20200129132054/Participants-Composite-Method.png)
+
+**Componente:** el componente ayuda a implementar el comportamiento predeterminado de la interfaz común a todas las clases según corresponda. Declara la interfaz de los objetos en la composición y para acceder y administrar sus componentes secundarios.
+
+**Hoja:** define el comportamiento de los objetos primitivos en la composición. Representa el objeto hoja en la composición.
+
+**Compuesto:** almacena el componente hijo e implementa operaciones relacionadas con el hijo en la interfaz del componente.
+
+**Cliente:** se utiliza para manipular los objetos de la composición a través de la interfaz del componente.
+
+**Ejemplo:**
+
+Imagine que estamos estudiando una estructura organizativa que consta de gerentes generales, gerentes y desarrolladores. Un gerente general puede tener muchos gerentes trabajando debajo de él y un gerente puede tener muchos desarrolladores debajo de él.
+Suponga que tiene que determinar el salario total de todos los empleados. Entonces, ¿cómo determinarías eso?
+
+Un desarrollador ordinario definitivamente probará el enfoque directo, revisará a cada empleado y calculará el salario total. ¿Parece fácil? no es así cuando se trata de implementación. Porque tenemos que conocer las clases de todos los empleados Gerente General, Gerente y Desarrolladores.
+Incluso parece una tarea imposible de calcular a través de un enfoque directo en la estructura basada en árboles.
+
+**Solución usando el método compuesto**
+
+Una de las mejores soluciones al problema descrito anteriormente es utilizar el método compuesto trabajando con una interfaz común que declara un método para calcular el salario total.
+Generalmente usaremos el método compuesto siempre que tengamos "compuestos que contengan componentes, cada uno de los cuales podría ser un compuesto".
+
+![](https://media.geeksforgeeks.org/wp-content/uploads/20200129123750/Composite-Running-Example.png)
+
+**CODIGO EN PYTHON**
+
+class LeafElement: 
+  
+    '''Class representing objects at the bottom or Leaf of the hierarchy tree.'''
+  
+    def __init__(self, *args): 
+  
+        ''''Takes the first positional argument and assigns to member variable "position".'''
+        self.position = args[0] 
+  
+    def showDetails(self): 
+  
+        '''Prints the position of the child element.'''
+        print("\t", end ="") 
+        print(self.position) 
+  
+  
+class CompositeElement: 
+  
+    '''Class representing objects at any level of the hierarchy 
+     tree except for the bottom or leaf level. Maintains the child 
+      objects by adding and removing them from the tree structure.'''
+  
+    def __init__(self, *args): 
+  
+        '''Takes the first positional argument and assigns to member 
+         variable "position". Initializes a list of children elements.'''
+        self.position = args[0] 
+        self.children = [] 
+  
+    def add(self, child): 
+  
+        '''Adds the supplied child element to the list of children 
+         elements "children".'''
+        self.children.append(child) 
+  
+    def remove(self, child): 
+  
+        '''Removes the supplied child element from the list of 
+        children elements "children".'''
+        self.children.remove(child) 
+  
+    def showDetails(self): 
+  
+        '''Prints the details of the component element first. Then, 
+        iterates over each of its children, prints their details by 
+        calling their showDetails() method.'''
+        print(self.position) 
+        for child in self.children: 
+            print("\t", end ="") 
+            child.showDetails() 
+  
+  
+"""main method"""
+  
+if __name__ == "__main__": 
+  
+    topLevelMenu = CompositeElement("GeneralManager") 
+    subMenuItem1 = CompositeElement("Manager1") 
+    subMenuItem2 = CompositeElement("Manager2") 
+    subMenuItem11 = LeafElement("Developer11") 
+    subMenuItem12 = LeafElement("Developer12") 
+    subMenuItem21 = LeafElement("Developer21") 
+    subMenuItem22 = LeafElement("Developer22") 
+    subMenuItem1.add(subMenuItem11) 
+    subMenuItem1.add(subMenuItem12) 
+    subMenuItem2.add(subMenuItem22) 
+    subMenuItem2.add(subMenuItem22) 
+  
+    topLevelMenu.add(subMenuItem1) 
+    topLevelMenu.add(subMenuItem2) 
+    topLevelMenu.showDetails() 
