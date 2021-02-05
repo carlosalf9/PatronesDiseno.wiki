@@ -1,5 +1,142 @@
 # Investigación de 6 Patrones de Diseño
  Por: Carlos Alfredo Caraguay.
+
+## Patrones de Creacion Factory Method en Python.
+
+El método de fábrica es un patrón de diseño de creación que permite que una interfaz o una clase cree un objeto, pero permite que las subclases decidan qué clase u objeto instanciar. Usando el método Factory, tenemos las mejores formas de crear un objeto. Aquí, los objetos se crean sin exponer la lógica al cliente y para crear el nuevo tipo de objeto, el cliente utiliza la misma interfaz común.
+
+**EJEMPLO:**
+
+Supongamos que hemos creado una aplicación cuyo objetivo principal es traducir un idioma a otro y actualmente nuestra aplicación solo funciona con 10 idiomas. Ahora nuestra aplicación se ha vuelto muy popular entre la gente, pero la demanda ha crecido repentinamente para incluir 5 idiomas más.
+Por lo tanto los desarrolladores tienen que cambiar todo el código porque ahora la mayor parte del código está acoplado solo con los lenguajes existentes y es por eso que los desarrolladores tienen que hacer cambios en todo el código base, lo cual es realmente una tarea difícil de hacer.
+
+class FrenchLocalizer: 
+  
+    """ simplemente devuelve la versión francesa """
+  
+    def __init__(self): 
+  
+        self.translations = {"car": "voiture", "bike": "bicyclette", 
+                             "cycle":"cyclette"} 
+  
+    def localize(self, message): 
+  
+        """cambia el mensaje usando traducciones"""
+        return self.translations.get(msg, msg) 
+  
+class SpanishLocalizer: 
+    """it simply returns the spanish version"""
+  
+    def __init__(self): 
+  
+        self.translations = {"car": "coche", "bike": "bicicleta", 
+                             "cycle":"ciclo"} 
+  
+    def localize(self, msg): 
+  
+        """change the message using translations"""
+        return self.translations.get(msg, msg) 
+  
+class EnglishLocalizer: 
+    """Simplemente devuelva el mismo mensaje"""
+  
+    def localize(self, msg): 
+        return msg 
+  
+if __name__ == "__main__": 
+  
+    # método principal para llamar a otros 
+    f = FrenchLocalizer() 
+    e = EnglishLocalizer() 
+    s = SpanishLocalizer() 
+  
+    # lista de cadenas
+    message = ["car", "bike", "cycle"] 
+  
+    for msg in message: 
+        print(f.localize(msg)) 
+        print(e.localize(msg)) 
+        print(s.localize(msg)) 
+
+
+**SOLUCIÓN:**
+
+La solución es reemplazar las llamadas directas de construcción de objetos con llamadas al método de fábrica especial. En realidad, no habrá diferencia en la creación de objetos, pero se llaman dentro del método de fábrica .
+
+![](https://media.geeksforgeeks.org/wp-content/uploads/20200116152733/solution_factory-_diagram.png)
+
+**CODIGO USANSO EL PATRON DE CREACIÓN FACTORY METHOD**
+
+
+class FrenchLocalizer: 
+  
+    """ it simply returns the french version """
+  
+    def __init__(self): 
+  
+        self.translations = {"car": "voiture", "bike": "bicyclette", 
+                             "cycle":"cyclette"} 
+  
+    def localize(self, message): 
+  
+        """change the message using translations"""
+        return self.translations.get(msg, msg) 
+  
+class SpanishLocalizer: 
+    """it simply returns the spanish version"""
+  
+    def __init__(self): 
+        self.translations = {"car": "coche", "bike": "bicicleta", 
+                             "cycle":"ciclo"} 
+  
+    def localize(self, msg): 
+  
+        """change the message using translations"""
+        return self.translations.get(msg, msg) 
+  
+class EnglishLocalizer: 
+    """Simply return the same message"""
+  
+    def localize(self, msg): 
+        return msg 
+  
+def Factory(language ="English"): 
+  
+    """Factory Method"""
+    localizers = { 
+        "French": FrenchLocalizer, 
+        "English": EnglishLocalizer, 
+        "Spanish": SpanishLocalizer, 
+    } 
+  
+    return localizers[language]() 
+  
+if __name__ == "__main__": 
+  
+    f = Factory("French") 
+    e = Factory("English") 
+    s = Factory("Spanish") 
+  
+    message = ["car", "bike", "cycle"] 
+  
+    for msg in message: 
+        print(f.localize(msg)) 
+        print(e.localize(msg)) 
+        print(s.localize(msg)) 
+
+**Ventajas de utilizar el método de fábrica:**
+
+Se pueded agregar fácilmente los nuevos tipos de productos sin alterar el código de cliente existente.
+
+Generalmente, se evita el acoplamiento estrecho entre los productos y las clases y objetos del creador.
+
+**Desventajas de usar el método de fábrica:**
+
+Para crear un objeto de producto concreto en particular, el cliente puede tener que subclasificar la clase de creador.
+
+Termina con una gran cantidad de archivos pequeños, es decir, desorden de archivos.
+
+
 ## Patrones Estructurales "Adapter" en Python
 
 El patrón de adaptador funciona como un puente entre dos interfaces incompatibles. Este tipo de patrón de diseño viene bajo patrón estructural ya que este patrón combina la capacidad de dos interfaces independientes.
@@ -251,140 +388,7 @@ if __name__ == "__main__":
 
 **Type-System of Language: **Como no está permitido utilizar el type-system del lenguaje de programación, nuestro programa debe depender de las verificaciones en tiempo de ejecución para aplicar las restricciones.
 
-## Patrones de Creacion Factory Method en Python.
 
-El método de fábrica es un patrón de diseño de creación que permite que una interfaz o una clase cree un objeto, pero permite que las subclases decidan qué clase u objeto instanciar. Usando el método Factory, tenemos las mejores formas de crear un objeto. Aquí, los objetos se crean sin exponer la lógica al cliente y para crear el nuevo tipo de objeto, el cliente utiliza la misma interfaz común.
-
-**EJEMPLO:**
-
-Supongamos que hemos creado una aplicación cuyo objetivo principal es traducir un idioma a otro y actualmente nuestra aplicación solo funciona con 10 idiomas. Ahora nuestra aplicación se ha vuelto muy popular entre la gente, pero la demanda ha crecido repentinamente para incluir 5 idiomas más.
-Por lo tanto los desarrolladores tienen que cambiar todo el código porque ahora la mayor parte del código está acoplado solo con los lenguajes existentes y es por eso que los desarrolladores tienen que hacer cambios en todo el código base, lo cual es realmente una tarea difícil de hacer.
-
-class FrenchLocalizer: 
-  
-    """ simplemente devuelve la versión francesa """
-  
-    def __init__(self): 
-  
-        self.translations = {"car": "voiture", "bike": "bicyclette", 
-                             "cycle":"cyclette"} 
-  
-    def localize(self, message): 
-  
-        """cambia el mensaje usando traducciones"""
-        return self.translations.get(msg, msg) 
-  
-class SpanishLocalizer: 
-    """it simply returns the spanish version"""
-  
-    def __init__(self): 
-  
-        self.translations = {"car": "coche", "bike": "bicicleta", 
-                             "cycle":"ciclo"} 
-  
-    def localize(self, msg): 
-  
-        """change the message using translations"""
-        return self.translations.get(msg, msg) 
-  
-class EnglishLocalizer: 
-    """Simplemente devuelva el mismo mensaje"""
-  
-    def localize(self, msg): 
-        return msg 
-  
-if __name__ == "__main__": 
-  
-    # método principal para llamar a otros 
-    f = FrenchLocalizer() 
-    e = EnglishLocalizer() 
-    s = SpanishLocalizer() 
-  
-    # lista de cadenas
-    message = ["car", "bike", "cycle"] 
-  
-    for msg in message: 
-        print(f.localize(msg)) 
-        print(e.localize(msg)) 
-        print(s.localize(msg)) 
-
-
-**SOLUCIÓN:**
-
-La solución es reemplazar las llamadas directas de construcción de objetos con llamadas al método de fábrica especial. En realidad, no habrá diferencia en la creación de objetos, pero se llaman dentro del método de fábrica .
-
-![](https://media.geeksforgeeks.org/wp-content/uploads/20200116152733/solution_factory-_diagram.png)
-
-**CODIGO USANSO EL PATRON DE CREACIÓN FACTORY METHOD**
-
-
-class FrenchLocalizer: 
-  
-    """ it simply returns the french version """
-  
-    def __init__(self): 
-  
-        self.translations = {"car": "voiture", "bike": "bicyclette", 
-                             "cycle":"cyclette"} 
-  
-    def localize(self, message): 
-  
-        """change the message using translations"""
-        return self.translations.get(msg, msg) 
-  
-class SpanishLocalizer: 
-    """it simply returns the spanish version"""
-  
-    def __init__(self): 
-        self.translations = {"car": "coche", "bike": "bicicleta", 
-                             "cycle":"ciclo"} 
-  
-    def localize(self, msg): 
-  
-        """change the message using translations"""
-        return self.translations.get(msg, msg) 
-  
-class EnglishLocalizer: 
-    """Simply return the same message"""
-  
-    def localize(self, msg): 
-        return msg 
-  
-def Factory(language ="English"): 
-  
-    """Factory Method"""
-    localizers = { 
-        "French": FrenchLocalizer, 
-        "English": EnglishLocalizer, 
-        "Spanish": SpanishLocalizer, 
-    } 
-  
-    return localizers[language]() 
-  
-if __name__ == "__main__": 
-  
-    f = Factory("French") 
-    e = Factory("English") 
-    s = Factory("Spanish") 
-  
-    message = ["car", "bike", "cycle"] 
-  
-    for msg in message: 
-        print(f.localize(msg)) 
-        print(e.localize(msg)) 
-        print(s.localize(msg)) 
-
-**Ventajas de utilizar el método de fábrica:**
-
-Se pueded agregar fácilmente los nuevos tipos de productos sin alterar el código de cliente existente.
-
-Generalmente, se evita el acoplamiento estrecho entre los productos y las clases y objetos del creador.
-
-**Desventajas de usar el método de fábrica:**
-
-Para crear un objeto de producto concreto en particular, el cliente puede tener que subclasificar la clase de creador.
-
-Termina con una gran cantidad de archivos pequeños, es decir, desorden de archivos.
 
 ## Patron de Creación Protoype en Php.
 
@@ -401,45 +405,156 @@ Clientclase es una parte integral del patrón de diseño de Prototype. El client
 El patrón Prototype también se ha utilizado para crear una estructura organizativa donde se puede crear y cubrir un número finito de puestos en función de la organización real. Se han utilizado prototipos donde se ha creado un objeto de dibujo utilizando composición y luego se ha clonado para diferentes versiones. Un último ejemplo podría estar en el desarrollo de juegos, donde un guerrero prototipo podría clonarse para agregar números y tipos a un ejército.
 
 
-**Ejemplo:  **
+## Ejemplo: 
 
 La clave para trabajar con el patrón de diseño del prototipo en PHP es comprender cómo utilizar la función incorporada, __clone(). 
 
-<? php
-//CloneMe.php
-clase abstracta CloneMe
-{
-    public $ nombre;
-    imagen $ pública;
-    función abstracta __clone ();
-}
 
-class Person extiende CloneMe
+<? php
+clase HelloClone
 {
+    private $ builtInConstructor;
     función pública __construct ()
     {
-        $ esto-> imagen = "cloneMan.png";
-        $ this-> name = "Original";
+        echo "¡Hola, clon! <br />";
+        $ this-> builtInConstructor = "Creación del constructor <br />";
     }
 
-    visualización de función pública ()
+    función pública doWork ()
     {
-        echo "<img src = '$ esto-> imagen'>";
-        echo "<br /> $ this-> nombre <p />";
+        echo $ this-> builtInConstructor;
+        echo "¡Estoy haciendo el trabajo! <p />";
+
     }
-
-    función __clone () {}
 }
-$ trabajador = nueva Persona ();
-$ trabajador-> display ();
+// Ejecutar constructor
+$ original = new HelloClone ();
+$ original-> doWork ();
 
-$ slacker = clon $ trabajador;
-$ slacker-> name = "Clonado";
-$ slacker-> display ();
+// El clon no inicia el constructor
+$ cloneIt = clon $ original;
+$ cloneIt-> doWork ();
+
 ?>
 
 La clase concreta Personas una extensión de la CloneMeclase abstracta. En el ejemplo , una instancia de Personas instanciada por $worker. Entonces ahora, $workeres un Personobjeto. A continuación, una segunda variable de instancia $slacker, clona la $workerinstancia de Person. Tiene acceso a las mismas propiedades que $workery puede cambiarlas como lo Persona haría una instancia directa de la clase
 
 
 ![](https://learning.oreilly.com/library/view/learning-php-design/9781449344900/httpatomoreillycomsourceoreillyimages1529745.png.jpg)
+
+
+## Patron Estructural Decorator en Php.
+
+El patrón de diseño del decorador se usa para agregar nuevas características opcionales a nuestro código sin cambiar las clases existentes. Las nuevas características se agregan creando nuevas clases que pertenecen al mismo tipo que las clases existentes. 
+
+Una empresa de fabricación de automóviles utiliza una interfaz para dictar a todas las clases de implementación que necesitan tener métodos de precio y descripción.
+
+interface Car {
+
+  function cost();
+
+  function description();
+
+}
+
+La empresa fabrica diferentes tipos de automóviles, entre ellos: compacto, sedán, SUV y de lujo.
+
+class Suv implements Car {
+    function cost()
+    {
+      return 30000;
+    }
+
+    function description ()
+    {
+      return "Suv";
+    }
+}
+
+
+![](https://phpenthusiast.com/theme/assets/images/blog/decorator-pattern-basic-classes.png)
+
+
+**PROBLEMA:**
+
+El problema comienza cuando los clientes tienen la opción de agregar características opcionales a su automóvil, como ruedas de alta gama, un alerón trasero o un techo solar. No nos gustaría cambiar las clases existentes para incluir características opcionales, por lo que necesitamos una mejor solución.
+
+**SOLUCIÓN**
+
+Cuando queremos agregar características opcionales a nuestro código, usamos el patrón decorador , que nos indica que agreguemos a las clases básicas que implementan la interfaz, una clase abstracta que también implementa la misma interfaz. La clase abstracta se utiliza como una superclase de la que heredan las clases de características .
+
+EL Decorador
+
+La clase abstracta CarFeature implementa la interfaz Car mientras que, al mismo tiempo, se usa como la superclase de la que heredan las clases de características concretas .
+
+
+abstract class CarFeature implements Car {
+
+  protected $car;
+
+  function __construct(Car $car)
+
+  {
+    $this->car = $car;
+
+  }
+
+  abstract function cost();
+  
+  abstract function description();
+}
+
+
+La clase abstracta CarFeature implementa la interfaz Car de una manera inusual al redefinir los métodos de la interfaz como métodos abstractos . La clase abstracta también contiene una referencia a un objeto que se creó a partir de una de las clases básicas.
+
+**Las subclases que heredan el decorador**
+
+Ahora, agreguemos la clase de concreto SunRoof que extiende el decorador CarFeature .
+
+
+class SunRoof extends CarFeature {
+
+    function cost ()
+
+    {
+        return $this->car->cost() + 1500;
+    }
+
+    function description()
+
+    {
+        return $this->car->description() . ",  sunroof";
+
+    }
+}
+
+De la misma manera, podemos escribir una clase HighEndWheels que puede brindarle al cliente la opción de agregar ruedas de alta gama a su automóvil.
+
+class HighEndWheels extends CarFeature {
+
+    function cost ()
+
+    {
+        return $this->car->cost() + 2000;
+    }
+
+    function description()
+
+    {
+        return $this->car->description() . ",  high end wheels";
+    }
+}
+
+El siguiente diagrama puede ayudarnos a comprender la estructura del código y la conexión entre las clases:
+
+
+![](https://phpenthusiast.com/theme/assets/images/blog/decorator-pattern-implemented.png)
+
+
+
+
+
+
+
+
 
