@@ -4,7 +4,7 @@ El método de fábrica es un patrón de diseño de creación que permite que una
 
 **EJEMPLO:**
 
-Supongamos que hemos creado una aplicación cuyo objetivo principal es traducir un idioma a otro y actualmente nuestra aplicación solo funciona con 10 idiomas. Ahora nuestra aplicación se ha vuelto muy popular entre la gente, pero la demanda ha crecido repentinamente para incluir 5 idiomas más.
+Supongamos que hemos creado una aplicación cuyo objetivo principal es traducir un idioma a otro y actualmente nuestra aplicación solo funciona con 3 idiomas. Ahora nuestra aplicación se ha vuelto muy popular entre la gente, pero la demanda ha crecido repentinamente para incluir 5 idiomas más.
 Por lo tanto los desarrolladores tienen que cambiar todo el código porque ahora la mayor parte del código está acoplado solo con los lenguajes existentes y es por eso que los desarrolladores tienen que hacer cambios en todo el código base, lo cual es realmente una tarea difícil de hacer.
 
 class FrenchLocalizer: 
