@@ -376,7 +376,7 @@ if __name__ == "__main__":
 
 **Ventajas de utilizar el método de fábrica:**
 
-Podemos agregar fácilmente los nuevos tipos de productos sin alterar el código de cliente existente.
+Se pueded agregar fácilmente los nuevos tipos de productos sin alterar el código de cliente existente.
 
 Generalmente, se evita el acoplamiento estrecho entre los productos y las clases y objetos del creador.
 
@@ -385,3 +385,61 @@ Generalmente, se evita el acoplamiento estrecho entre los productos y las clases
 Para crear un objeto de producto concreto en particular, el cliente puede tener que subclasificar la clase de creador.
 
 Termina con una gran cantidad de archivos pequeños, es decir, desorden de archivos.
+
+## Patron de Creación Protoype en Php.
+
+El patrón de diseño de prototipos es interesante en su uso de una clonacióntécnica para replicar objetos instanciados. Los nuevos objetos se crean copiando instancias prototípicas. En este contexto, las instancias se refieren a clases concretas instanciadas. El propósito es reducir el costo de instanciar objetos mediante la clonación. En lugar de crear instancias de nuevos objetos de una clase, se puede usar un clon de una instancia existente.
+
+
+![](https://learning.oreilly.com/library/view/learning-php-design/9781449344900/httpatomoreillycomsourceoreillyimages1529744.png)
+
+
+Clientclase es una parte integral del patrón de diseño de Prototype. El cliente crea una instancia de un prototipo concreto a través de la interfaz Prototype que incluye un método de clonación de algún tipo. Afortunadamente, PHP tiene un **clone()método** integrado que se puede utilizar dentro del patrón de diseño. Como verá, los conceptos básicos del diseño son bastante simples.
+
+**Como usar el patrón**
+
+El patrón Prototype también se ha utilizado para crear una estructura organizativa donde se puede crear y cubrir un número finito de puestos en función de la organización real. Se han utilizado prototipos donde se ha creado un objeto de dibujo utilizando composición y luego se ha clonado para diferentes versiones. Un último ejemplo podría estar en el desarrollo de juegos, donde un guerrero prototipo podría clonarse para agregar números y tipos a un ejército.
+
+
+**Ejemplo:  **
+
+La clave para trabajar con el patrón de diseño del prototipo en PHP es comprender cómo utilizar la función incorporada, __clone(). 
+
+<? php
+//CloneMe.php
+clase abstracta CloneMe
+{
+    public $ nombre;
+    imagen $ pública;
+    función abstracta __clone ();
+}
+
+class Person extiende CloneMe
+{
+    función pública __construct ()
+    {
+        $ esto-> imagen = "cloneMan.png";
+        $ this-> name = "Original";
+    }
+
+    visualización de función pública ()
+    {
+        echo "<img src = '$ esto-> imagen'>";
+        echo "<br /> $ this-> nombre <p />";
+    }
+
+    función __clone () {}
+}
+$ trabajador = nueva Persona ();
+$ trabajador-> display ();
+
+$ slacker = clon $ trabajador;
+$ slacker-> name = "Clonado";
+$ slacker-> display ();
+?>
+
+La clase concreta Personas una extensión de la CloneMeclase abstracta. En el ejemplo , una instancia de Personas instanciada por $worker. Entonces ahora, $workeres un Personobjeto. A continuación, una segunda variable de instancia $slacker, clona la $workerinstancia de Person. Tiene acceso a las mismas propiedades que $workery puede cambiarlas como lo Persona haría una instancia directa de la clase
+
+
+![](https://learning.oreilly.com/library/view/learning-php-design/9781449344900/httpatomoreillycomsourceoreillyimages1529745.png.jpg)
+
