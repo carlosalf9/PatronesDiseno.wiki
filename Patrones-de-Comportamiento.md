@@ -10,7 +10,7 @@ Para elaborar más sobre este patrón de diseño, estoy tomando el ejemplo de un
 
 Ejemplo:
 
-<?php
+?php
 interface SplSubject {
 /* Methods */
 public function attach ( SplObserver $observer );
