@@ -136,6 +136,11 @@ Para crear un objeto de producto concreto en particular, el cliente puede tener 
 
 Termina con una gran cantidad de archivos pequeños, es decir, desorden de archivos.
 
+**Referencias:**
+
+[1]. “The Factory Method Pattern and Its Implementation in Python – Real Python.” https://realpython.com/factory-method-python/ (accessed Feb. 11, 2021).
+ 
+
 
 ## Patrones Estructurales "Adapter" en Python
 
